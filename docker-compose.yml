@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    container_name: practice-desk-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: practice_desk
+      POSTGRES_USER: practice_desk
+      POSTGRES_PASSWORD: practice_desk_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - practice_desk_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practice_desk -d practice_desk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  practice_desk_pgdata:
